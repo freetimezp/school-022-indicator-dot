@@ -1,18 +1,852 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta
+            name="description"
+            content="Learn how to create CSS status indicator dots. Explore colors, sizes, positioning, and practical UI examples."
+        />
 
-<body>
-    start
+        <meta name="theme-color" content="#0c1018" />
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <title>022 — Status Indicator Dot | Frontend School</title>
 
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <div class="app-shell">
+            <!-- =====================================
+                SIDEBAR
+            ====================================== -->
+
+            <aside class="sidebar" id="sidebar">
+                <a href="#" class="brand">
+                    <span class="brand-mark">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="brand-name"> FRONTEND<span>LAB</span> </span>
+                </a>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-label">LEARNING PATH</span>
+
+                    <nav class="sidebar-nav" aria-label="Learning navigation">
+                        <a href="#overview" class="nav-link active">
+                            <span class="nav-icon">◈</span>
+                            <span>Overview</span>
+                        </a>
+
+                        <a href="#status-types" class="nav-link">
+                            <span class="nav-icon">●</span>
+                            <span>Status types</span>
+                        </a>
+
+                        <a href="#positioning" class="nav-link">
+                            <span class="nav-icon">⊹</span>
+                            <span>Positioning</span>
+                        </a>
+
+                        <a href="#size-lab" class="nav-link">
+                            <span class="nav-icon">↗</span>
+                            <span>Size laboratory</span>
+                        </a>
+
+                        <a href="#code-lab" class="nav-link">
+                            <span class="nav-icon">{ }</span>
+                            <span>CSS laboratory</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-progress">
+                    <div class="sidebar-progress-top">
+                        <span>YOUR PROGRESS</span>
+                        <span class="progress-value" id="sidebarProgress">
+                            0%
+                        </span>
+                    </div>
+
+                    <div class="progress-track">
+                        <span id="sidebarProgressFill"></span>
+                    </div>
+
+                    <p>Explore the examples and complete the lesson.</p>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <span class="sidebar-version">CSS SERIES / 022</span>
+                    <span class="sidebar-status">
+                        <span class="status-dot status-online"></span>
+                        LEARNING MODE
+                    </span>
+                </div>
+            </aside>
+
+            <!-- =====================================
+                MAIN CONTENT
+            ====================================== -->
+
+            <main class="main-content" id="mainContent">
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button
+                            class="menu-toggle"
+                            id="menuToggle"
+                            type="button"
+                            aria-label="Toggle navigation"
+                            aria-expanded="false"
+                        >
+                            <span></span>
+                            <span></span>
+                        </button>
+
+                        <div class="breadcrumb">
+                            <span>CSS</span>
+                            <span class="breadcrumb-divider">/</span>
+                            <span>Components</span>
+                            <span class="breadcrumb-divider">/</span>
+                            <strong>022</strong>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <span class="topbar-course">INTERACTIVE LESSON</span>
+
+                        <span class="topbar-indicator">
+                            <span class="status-dot status-online"></span>
+                            SYSTEM ONLINE
+                        </span>
+                    </div>
+                </header>
+
+                <!-- =====================================
+                    HERO / OVERVIEW
+                ====================================== -->
+
+                <section class="hero-section" id="overview">
+                    <div class="hero-copy">
+                        <div class="eyebrow">
+                            <span class="eyebrow-line"></span>
+                            CSS COMPONENTS
+                            <span class="eyebrow-number">LESSON 022</span>
+                        </div>
+
+                        <h1>
+                            Small dots.<br />
+                            <span>Clear signals.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            A tiny visual element that communicates a lot. Learn
+                            how to build status indicators, control their
+                            appearance, and position them precisely with CSS.
+                        </p>
+
+                        <div class="hero-tags">
+                            <span>CSS POSITIONING</span>
+                            <span>COLORS</span>
+                            <span>UI COMPONENTS</span>
+                        </div>
+
+                        <a href="#status-types" class="hero-button">
+                            Explore the lesson
+                            <span>↗</span>
+                        </a>
+                    </div>
+
+                    <!-- HERO VISUAL -->
+
+                    <div class="hero-visual">
+                        <div class="visual-grid"></div>
+
+                        <div class="visual-orbit orbit-one"></div>
+                        <div class="visual-orbit orbit-two"></div>
+
+                        <div class="hero-dot-stage">
+                            <div class="hero-dot-glow"></div>
+
+                            <div class="hero-dot hero-dot-main">
+                                <span></span>
+                            </div>
+
+                            <div class="hero-dot-label label-top">
+                                <span class="label-line"></span>
+                                STATUS / ONLINE
+                            </div>
+
+                            <div class="hero-dot-label label-bottom">
+                                <span class="label-line"></span>
+                                INDICATOR / 08 PX
+                            </div>
+                        </div>
+
+                        <div class="visual-coordinate coordinate-top">
+                            X: 048.2
+                        </div>
+
+                        <div class="visual-coordinate coordinate-bottom">
+                            SYSTEM SIGNAL DETECTED
+                        </div>
+
+                        <div class="visual-index">022</div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    INTRO STATS
+                ====================================== -->
+
+                <section class="intro-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">05</span>
+                        <span class="stat-label">STATUS VARIATIONS</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number">03</span>
+                        <span class="stat-label">SIZE PRESETS</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number">04</span>
+                        <span class="stat-label">POSITIONING METHODS</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number">01</span>
+                        <span class="stat-label">INTERACTIVE LAB</span>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    SECTION 01 — STATUS TYPES
+                ====================================== -->
+
+                <section class="lesson-section" id="status-types">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">
+                                01 / VISUAL LANGUAGE
+                            </span>
+                            <h2>One dot. Multiple meanings.</h2>
+                            <p>
+                                Status indicators use color to communicate the
+                                current state of an element or system.
+                            </p>
+                        </div>
+
+                        <span class="section-index">01</span>
+                    </div>
+
+                    <div class="status-grid">
+                        <!-- ONLINE -->
+
+                        <article class="status-card status-card-online">
+                            <div class="status-card-top">
+                                <span class="card-label">01 / AVAILABLE</span>
+                                <span class="card-code">#35D39A</span>
+                            </div>
+
+                            <div class="status-example">
+                                <span class="status-dot status-online"></span>
+                                <span>Online</span>
+                            </div>
+
+                            <div class="status-card-bottom">
+                                <span class="status-description">
+                                    Ready and available
+                                </span>
+                                <span class="status-dot status-online"></span>
+                            </div>
+                        </article>
+
+                        <!-- OFFLINE -->
+
+                        <article class="status-card status-card-offline">
+                            <div class="status-card-top">
+                                <span class="card-label">02 / UNAVAILABLE</span>
+                                <span class="card-code">#778091</span>
+                            </div>
+
+                            <div class="status-example">
+                                <span class="status-dot status-offline"></span>
+                                <span>Offline</span>
+                            </div>
+
+                            <div class="status-card-bottom">
+                                <span class="status-description">
+                                    Currently disconnected
+                                </span>
+                                <span class="status-dot status-offline"></span>
+                            </div>
+                        </article>
+
+                        <!-- BUSY -->
+
+                        <article class="status-card status-card-busy">
+                            <div class="status-card-top">
+                                <span class="card-label">03 / OCCUPIED</span>
+                                <span class="card-code">#FF6B6B</span>
+                            </div>
+
+                            <div class="status-example">
+                                <span class="status-dot status-busy"></span>
+                                <span>Busy</span>
+                            </div>
+
+                            <div class="status-card-bottom">
+                                <span class="status-description">
+                                    Do not disturb
+                                </span>
+                                <span class="status-dot status-busy"></span>
+                            </div>
+                        </article>
+
+                        <!-- AWAY -->
+
+                        <article class="status-card status-card-away">
+                            <div class="status-card-top">
+                                <span class="card-label">04 / IDLE</span>
+                                <span class="card-code">#F5B94C</span>
+                            </div>
+
+                            <div class="status-example">
+                                <span class="status-dot status-away"></span>
+                                <span>Away</span>
+                            </div>
+
+                            <div class="status-card-bottom">
+                                <span class="status-description">
+                                    Temporarily inactive
+                                </span>
+                                <span class="status-dot status-away"></span>
+                            </div>
+                        </article>
+
+                        <!-- LIVE -->
+
+                        <article class="status-card status-card-live">
+                            <div class="status-card-top">
+                                <span class="card-label">
+                                    05 / BROADCASTING
+                                </span>
+                                <span class="card-code">#A78BFA</span>
+                            </div>
+
+                            <div class="status-example">
+                                <span class="status-dot status-live"></span>
+                                <span>Live</span>
+                            </div>
+
+                            <div class="status-card-bottom">
+                                <span class="status-description">
+                                    Active broadcast
+                                </span>
+                                <span class="status-dot status-live"></span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    SECTION 02 — POSITIONING
+                ====================================== -->
+
+                <section class="lesson-section" id="positioning">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">
+                                02 / CSS POSITIONING
+                            </span>
+                            <h2>Place it precisely.</h2>
+                            <p>
+                                Combine relative and absolute positioning to
+                                attach an indicator to another element.
+                            </p>
+                        </div>
+
+                        <span class="section-index">02</span>
+                    </div>
+
+                    <div class="positioning-layout">
+                        <div class="positioning-demo">
+                            <div class="demo-topline">
+                                <span>AVATAR COMPONENT</span>
+                                <span>LIVE PREVIEW</span>
+                            </div>
+
+                            <div class="avatar-stage">
+                                <div class="avatar avatar-large">
+                                    <span>JD</span>
+                                    <span
+                                        class="avatar-status status-online"
+                                    ></span>
+                                </div>
+
+                                <div class="avatar avatar-medium">
+                                    <span>MK</span>
+                                    <span
+                                        class="avatar-status status-away"
+                                    ></span>
+                                </div>
+
+                                <div class="avatar avatar-small">
+                                    <span>AL</span>
+                                    <span
+                                        class="avatar-status status-busy"
+                                    ></span>
+                                </div>
+                            </div>
+
+                            <div class="avatar-legend">
+                                <span>
+                                    <i class="status-dot status-online"></i>
+                                    ONLINE
+                                </span>
+
+                                <span>
+                                    <i class="status-dot status-away"></i>
+                                    AWAY
+                                </span>
+
+                                <span>
+                                    <i class="status-dot status-busy"></i>
+                                    BUSY
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="positioning-info">
+                            <span class="info-label">THE CSS CONCEPT</span>
+
+                            <h3>Relative parent.<br />Absolute child.</h3>
+
+                            <p>
+                                The parent establishes the positioning context.
+                                The indicator is then placed inside it using
+                                top, right, bottom, or left.
+                            </p>
+
+                            <div class="code-preview">
+                                <div class="code-preview-header">
+                                    <span>CSS / POSITIONING</span>
+                                    <span>01</span>
+                                </div>
+
+                                <pre><code>.avatar {
+    position: relative;
+}
+
+.avatar-status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}</code></pre>
+                            </div>
+
+                            <span class="info-note">
+                                TIP: The parent should define the reference
+                                point for the indicator.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    SECTION 03 — SIZE LABORATORY
+                ====================================== -->
+
+                <section class="lesson-section" id="size-lab">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">03 / DIMENSIONS</span>
+                            <h2>Small details matter.</h2>
+                            <p>
+                                The size of an indicator should match its
+                                context and visual importance.
+                            </p>
+                        </div>
+
+                        <span class="section-index">03</span>
+                    </div>
+
+                    <div class="size-lab">
+                        <div class="size-lab-intro">
+                            <span class="info-label">SIZE COMPARISON</span>
+                            <p>
+                                Three common indicator sizes. Compare how each
+                                one works in a UI.
+                            </p>
+                        </div>
+
+                        <div class="size-examples">
+                            <div class="size-example">
+                                <div class="size-dot size-dot-small"></div>
+                                <span class="size-value">06 PX</span>
+                                <span class="size-name">COMPACT</span>
+                            </div>
+
+                            <div class="size-example">
+                                <div class="size-dot size-dot-medium"></div>
+                                <span class="size-value">10 PX</span>
+                                <span class="size-name">STANDARD</span>
+                            </div>
+
+                            <div class="size-example">
+                                <div class="size-dot size-dot-large"></div>
+                                <span class="size-value">16 PX</span>
+                                <span class="size-name">PROMINENT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REAL-WORLD COMPONENTS -->
+
+                    <div class="component-examples">
+                        <div class="component-example">
+                            <span class="example-label">PROFILE</span>
+
+                            <div class="profile-row">
+                                <div class="profile-avatar">
+                                    JD
+                                    <span
+                                        class="avatar-status status-online"
+                                    ></span>
+                                </div>
+
+                                <div class="profile-info">
+                                    <strong>James Davidson</strong>
+                                    <span>Available now</span>
+                                </div>
+
+                                <span class="profile-state">ONLINE</span>
+                            </div>
+                        </div>
+
+                        <div class="component-example">
+                            <span class="example-label">NOTIFICATION</span>
+
+                            <div class="notification-row">
+                                <div class="notification-icon">
+                                    <span>✉</span>
+                                    <i class="notification-dot"></i>
+                                </div>
+
+                                <div class="notification-info">
+                                    <strong>New messages</strong>
+                                    <span>You have unread updates.</span>
+                                </div>
+
+                                <span class="notification-count">03</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    SECTION 04 — CODE LAB
+                ====================================== -->
+
+                <section class="lesson-section" id="code-lab">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">04 / EXPERIMENT</span>
+                            <h2>Build your own indicator.</h2>
+                            <p>
+                                Change the properties and explore how the
+                                indicator behaves.
+                            </p>
+                        </div>
+
+                        <span class="section-index">04</span>
+                    </div>
+
+                    <div class="code-lab">
+                        <div class="lab-controls">
+                            <div class="lab-heading">
+                                <span class="info-label">CUSTOMIZATION</span>
+                                <span class="lab-live">
+                                    <span
+                                        class="status-dot status-online"
+                                    ></span>
+                                    LIVE PREVIEW
+                                </span>
+                            </div>
+
+                            <!-- COLOR CONTROL -->
+
+                            <div class="control-group">
+                                <label for="dotColor">Indicator color</label>
+
+                                <div class="color-options" id="dotColorOptions">
+                                    <button
+                                        type="button"
+                                        class="color-option active"
+                                        data-color="#35d39a"
+                                        aria-label="Green"
+                                        aria-pressed="true"
+                                    ></button>
+
+                                    <button
+                                        type="button"
+                                        class="color-option"
+                                        data-color="#f5b94c"
+                                        aria-label="Yellow"
+                                        aria-pressed="false"
+                                    ></button>
+
+                                    <button
+                                        type="button"
+                                        class="color-option"
+                                        data-color="#ff6b6b"
+                                        aria-label="Red"
+                                        aria-pressed="false"
+                                    ></button>
+
+                                    <button
+                                        type="button"
+                                        class="color-option"
+                                        data-color="#a78bfa"
+                                        aria-label="Purple"
+                                        aria-pressed="false"
+                                    ></button>
+
+                                    <button
+                                        type="button"
+                                        class="color-option"
+                                        data-color="#58a6ff"
+                                        aria-label="Blue"
+                                        aria-pressed="false"
+                                    ></button>
+                                </div>
+                            </div>
+
+                            <!-- SIZE CONTROL -->
+
+                            <div class="control-group">
+                                <label for="dotSize">Indicator size</label>
+
+                                <div class="range-control">
+                                    <input
+                                        type="range"
+                                        id="dotSize"
+                                        min="4"
+                                        max="28"
+                                        value="12"
+                                    />
+
+                                    <output id="dotSizeValue">12 px</output>
+                                </div>
+                            </div>
+
+                            <!-- POSITION CONTROL -->
+
+                            <div class="control-group">
+                                <label for="dotPosition">Position</label>
+
+                                <select id="dotPosition">
+                                    <option value="top-right">Top right</option>
+                                    <option value="top-left">Top left</option>
+                                    <option value="bottom-right">
+                                        Bottom right
+                                    </option>
+                                    <option value="bottom-left">
+                                        Bottom left
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- BORDER CONTROL -->
+
+                            <div class="control-group control-group-inline">
+                                <div>
+                                    <label for="dotBorder">White border</label>
+                                    <span class="control-description">
+                                        Separate the dot from its background
+                                    </span>
+                                </div>
+
+                                <label class="switch">
+                                    <input
+                                        type="checkbox"
+                                        id="dotBorder"
+                                        checked
+                                    />
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+
+                            <button
+                                class="reset-button"
+                                type="button"
+                                id="resetDot"
+                            >
+                                ↺ Reset properties
+                            </button>
+                        </div>
+
+                        <!-- PREVIEW -->
+
+                        <div class="lab-preview">
+                            <div class="preview-header">
+                                <span>COMPONENT PREVIEW</span>
+                                <span>LIVE / 022</span>
+                            </div>
+
+                            <div class="preview-stage">
+                                <div class="preview-avatar" id="previewAvatar">
+                                    <span>JD</span>
+
+                                    <span
+                                        class="preview-dot position-top-right"
+                                        id="previewDot"
+                                    ></span>
+                                </div>
+
+                                <span class="preview-caption">
+                                    USER AVATAR / STATUS INDICATOR
+                                </span>
+                            </div>
+
+                            <div class="preview-properties">
+                                <div>
+                                    <span>COLOR</span>
+                                    <strong id="previewColorValue">
+                                        #35D39A
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>SIZE</span>
+                                    <strong id="previewSizeValue">12 PX</strong>
+                                </div>
+
+                                <div>
+                                    <span>POSITION</span>
+                                    <strong id="previewPositionValue">
+                                        TOP RIGHT
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GENERATED CSS -->
+
+                    <div class="generated-code">
+                        <div class="generated-code-header">
+                            <div>
+                                <span class="info-label">YOUR CSS</span>
+                                <span class="generated-code-title">
+                                    Generated component
+                                </span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="copy-code-button"
+                                id="copyDotCode"
+                            >
+                                COPY CSS ↗
+                            </button>
+                        </div>
+
+                        <pre><code id="generatedCSS">.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #35d39a;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                 KEY TAKEAWAYS
+            ====================================== -->
+
+                <section class="takeaways-section">
+                    <div class="takeaways-heading">
+                        <span class="section-kicker">05 / RECAP</span>
+                        <h2>Remember these rules.</h2>
+                    </div>
+
+                    <div class="takeaways-grid">
+                        <article class="takeaway-card">
+                            <span class="takeaway-number">01</span>
+                            <h3>Use color with purpose.</h3>
+                            <p>
+                                Colors should communicate a clear state and
+                                remain distinguishable.
+                            </p>
+                        </article>
+
+                        <article class="takeaway-card">
+                            <span class="takeaway-number">02</span>
+                            <h3>Control dimensions.</h3>
+                            <p>
+                                Use explicit width and height to keep the
+                                indicator consistently circular.
+                            </p>
+                        </article>
+
+                        <article class="takeaway-card">
+                            <span class="takeaway-number">03</span>
+                            <h3>Position with context.</h3>
+                            <p>
+                                Use a positioned parent and an absolutely
+                                positioned indicator.
+                            </p>
+                        </article>
+
+                        <article class="takeaway-card">
+                            <span class="takeaway-number">04</span>
+                            <h3>Don't rely on color alone.</h3>
+                            <p>
+                                Provide text or accessible labels so the status
+                                is understandable.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                    FOOTER
+                ====================================== -->
+
+                <footer class="lesson-footer">
+                    <div class="footer-left">
+                        <span class="footer-mark">022</span>
+
+                        <div>
+                            <strong>STATUS INDICATOR DOT</strong>
+                            <span>CSS COMPONENTS / LEARNING SERIES</span>
+                        </div>
+                    </div>
+
+                    <a href="#overview" class="back-to-top"> BACK TO TOP ↑ </a>
+                </footer>
+            </main>
+        </div>
+
+        <!-- Scripts -->
+        <script src="./assets/js/main.js" defer></script>
+    </body>
 </html>
